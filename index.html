@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusyBee - Cosmic Task Management</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip Navigation -->
+    <a href="#main-content" class="skip-nav">Skip to main content</a>
+    
+    <!-- Cosmic Background -->
+    <div class="cosmic-bg" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    
+    <!-- Live Region for Screen Reader Announcements -->
+    <div class="live-region" aria-live="polite" aria-atomic="true" id="live-region"></div>
+    
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <div class="logo" aria-hidden="true">🐝</div>
+                <h1 class="app-title">BusyBee</h1>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Dashboard</div>
+                <button class="nav-item active" data-page="dashboard" aria-current="page">
+                    <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    <span>Analytics</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Workspace</div>
+                <button class="nav-item" data-page="projects">
+                    <i class="fas fa-folder" aria-hidden="true"></i>
+                    <span>Projects</span>
+                </button>
+                <button class="nav-item" data-page="tasks">
+                    <i class="fas fa-tasks" aria-hidden="true"></i>
+                    <span>Tasks</span>
+                </button>
+                <button class="nav-item" data-page="calendar">
+                    <i class="fas fa-calendar" aria-hidden="true"></i>
+                    <span>Calendar</span>
+                </button>
+                <button class="nav-item" data-page="team">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                    <span>Team</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Tools</div>
+                <button class="nav-item" data-page="time-tracking">
+                    <i class="fas fa-stopwatch" aria-hidden="true"></i>
+                    <span>Time Tracking</span>
+                </button>
+                <button class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                    <span>Reports</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-title">Settings</div>
+                <button class="nav-item" data-page="settings">
+                    <i class="fas fa-cog" aria-hidden="true"></i>
+                    <span>Settings</span>
+                </button>
+                <button class="nav-item" data-page="accessibility">
+                    <i class="fas fa-universal-access" aria-hidden="true"></i>
+                    <span>Accessibility</span>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar navigation">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="search-container">
+                        <input type="search" class="search-input" placeholder="Search tasks, projects..." 
+                               aria-label="Search tasks and projects" id="search-input">
+                        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="control-panel">
+                        <button class="control-btn" id="energy-mode" aria-pressed="false" 
+                                aria-label="Toggle energy saving mode">
+                            <i class="fas fa-leaf" aria-hidden="true"></i>
+                            <span>Eco</span>
+                        </button>
+                        
+                        <button class="control-btn" id="focus-mode" aria-pressed="false"
+                                aria-label="Toggle focus mode">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                            <span>Focus</span>
+                        </button>
+                        
+                        <button class="control-btn" id="high-contrast" aria-pressed="false"
+                                aria-label="Toggle high contrast mode">
+                            <i class="fas fa-adjust" aria-hidden="true"></i>
+                            <span>Contrast</span>
+                        </button>
+                        
+                        <button class="control-btn" id="resource-monitor" aria-pressed="false"
+                                aria-label="Toggle resource monitor">
+                            <i class="fas fa-microchip" aria-hidden="true"></i>
+                            <span>Monitor</span>
+                        </button>
+                    </div>
+                    
+                    <button class="notification-btn" id="notifications" aria-label="View notifications">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span class="notification-badge" aria-label="3 unread notifications">3</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <div class="page-content" id="page-content">
+                <!-- Dashboard Content -->
+                <div class="page-view active" id="dashboard-view">
+                    <h2 class="page-title">Mission Control Dashboard</h2>
+                    <p class="page-subtitle">Your cosmic productivity overview</p>
+                    
+                    <!-- Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="metric-value">24</div>
+                            <div class="metric-label">Active Tasks</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                +12% this week
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="metric-value">8</div>
+                            <div class="metric-label">Projects</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                +2 new
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="metric-value">42h</div>
+                            <div class="metric-label">Time Logged</div>
+                            <div class="metric-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                -5% vs last week
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="metric-value">15%</div>
+                            <div class="metric-label">Energy Saved</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                Eco mode active
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Container -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Productivity Trajectory</h3>
+                        </div>
+                        <div class="chart-placeholder">
+                            📈 Interactive cosmic chart visualization will appear here
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Tasks -->
+                    <div class="task-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Recent Tasks</h3>
+                            <button class="add-btn">
+                                <i class="fas fa-plus"></i>
+                                Add Task
+                            </button>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-checkbox" tabindex="0" role="checkbox" aria-checked="false" 
+                                 aria-label="Mark task as complete">
+                                <i class="fas fa-check" style="display: none;"></i>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Design cosmic UI components</div>
+                                <div class="task-meta">
+                                    <span class="task-priority high">High</span>
+                                    <span>Due: Today</span>
+                                    <span>Project: Stellar Design</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-checkbox completed" tabindex="0" role="checkbox" aria-checked="true"
+                                 aria-label="Mark task as incomplete">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Implement accessibility features</div>
+                                <div class="task-meta">
+                                    <span class="task-priority medium">Medium</span>
+                                    <span>Completed</span>
+                                    <span>Project: Universal Access</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-checkbox" tabindex="0" role="checkbox" aria-checked="false"
+                                 aria-label="Mark task as complete">
+                                <i class="fas fa-check" style="display: none;"></i>
+                            </div>
+                            <div class="task-content">
+                                <div class="task-title">Optimize performance metrics</div>
+                                <div class="task-meta">
+                                    <span class="task-priority low">Low</span>
+                                    <span>Due: Tomorrow</span>
+                                    <span>Project: Performance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other Page Views (Hidden by Default) -->
+                <div class="page-view" id="projects-view" style="display: none;">
+                    <h2 class="page-title">Stellar Projects</h2>
+                    <p class="page-subtitle">Manage your cosmic endeavors across the universe</p>
+                    
+                    <!-- Quick Stats Overview -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-content">
+                                <h3>12</h3>
+                                <p>Active Projects</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <h3>7</h3>
+                                <p>Approaching Deadline</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3>24</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌌</div>
+                            <div class="stat-content">
+                                <h3>5</h3>
+                                <p>On Hold</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Filter and Search -->
+                    <div class="project-controls">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="Search projects..." class="search-input">
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>All Projects</option>
+                                <option>Active</option>
+                                <option>Completed</option>
+                                <option>On Hold</option>
+                            </select>
+                            <button class="btn-primary">
+                                <span class="btn-icon">+</span> New Project
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project Status Overview Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Project Status Overview</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action-btn">This Month</button>
+                                <button class="chart-action-btn active">All Time</button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #6366F1;"></span>
+                                    <span>Planning</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #10B981;"></span>
+                                    <span>In Progress</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #F59E0B;"></span>
+                                    <span>Review</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #8B5CF6;"></span>
+                                    <span>Completed</span>
+                                </div>
+                            </div>
+                            <div class="chart-visual">
+                                <div class="bar-chart">
+                                    <div class="bar" style="height: 70%;">
+                                        <div class="bar-segment" style="height: 30%; background-color: #6366F1;"></div>
+                                        <div class="bar-segment" style="height: 40%; background-color: #10B981;"></div>
+                                        <div class="bar-segment" style="height: 20%; background-color: #F59E0B;"></div>
+                                        <div class="bar-segment" style="height: 10%; background-color: #8B5CF6;"></div>
+                                    </div>
+                                    <div class="bar" style="height: 90%;">
+                                        <div class="bar-segment" style="height: 15%; background-color: #6366F1;"></div>
+                                        <div class="bar-segment" style="height: 50%; background-color: #10B981;"></div>
+                                        <div class="bar-segment" style="height: 15%; background-color: #F59E0B;"></div>
+                                        <div class="bar-segment" style="height: 20%; background-color: #8B5CF6;"></div>
+                                    </div>
+                                    <div class="bar" style="height: 60%;">
+                                        <div class="bar-segment" style="height: 10%; background-color: #6366F1;"></div>
+                                        <div class="bar-segment" style="height: 30%; background-color: #10B981;"></div>
+                                        <div class="bar-segment" style="height: 40%; background-color: #F59E0B;"></div>
+                                        <div class="bar-segment" style="height: 20%; background-color: #8B5CF6;"></div>
+                                    </div>
+                                    <div class="bar" style="height: 85%;">
+                                        <div class="bar-segment" style="height: 20%; background-color: #6366F1;"></div>
+                                        <div class="bar-segment" style="height: 45%; background-color: #10B981;"></div>
+                                        <div class="bar-segment" style="height: 25%; background-color: #F59E0B;"></div>
+                                        <div class="bar-segment" style="height: 10%; background-color: #8B5CF6;"></div>
+                                    </div>
+                                    <div class="bar" style="height: 75%;">
+                                        <div class="bar-segment" style="height: 15%; background-color: #6366F1;"></div>
+                                        <div class="bar-segment" style="height: 35%; background-color: #10B981;"></div>
+                                        <div class="bar-segment" style="height: 30%; background-color: #F59E0B;"></div>
+                                        <div class="bar-segment" style="height: 20%; background-color: #8B5CF6;"></div>
+                                    </div>
+                                </div>
+                                <div class="chart-labels">
+                                    <span>Q1</span>
+                                    <span>Q2</span>
+                                    <span>Q3</span>
+                                    <span>Q4</span>
+                                    <span>YTD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Projects List -->
+                    <div class="projects-list-section">
+                        <div class="section-header">
+                            <h3>Recent Projects</h3>
+                            <a href="#" class="view-all-link">View All →</a>
+                        </div>
+                        
+                        <div class="projects-list">
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <span class="project-status badge-completed">Completed</span>
+                                    <div class="project-actions">
+                                        <button class="icon-btn">⋮</button>
+                                    </div>
+                                </div>
+                                <h4 class="project-title">Nebula Website Redesign</h4>
+                                <p class="project-desc">Complete overhaul of corporate website with new cosmic design system</p>
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%;"></div>
+                                    </div>
+                                    <span class="progress-text">100% Complete</span>
+                                </div>
+                                <div class="project-meta">
+                                    <div class="project-team">
+                                        <div class="avatar-group">
+                                            <div class="avatar">JS</div>
+                                            <div class="avatar">ML</div>
+                                            <div class="avatar">+3</div>
+                                        </div>
+                                    </div>
+                                    <div class="project-deadline">
+                                        <span class="calendar-icon">📅</span>
+                                        <span>Dec 15, 2023</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <span class="project-status badge-progress">In Progress</span>
+                                    <div class="project-actions">
+                                        <button class="icon-btn">⋮</button>
+                                    </div>
+                                </div>
+                                <h4 class="project-title">Galactic Mobile App</h4>
+                                <p class="project-desc">Development of cross-platform mobile application for stellar navigation</p>
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                    <span class="progress-text">75% Complete</span>
+                                </div>
+                                <div class="project-meta">
+                                    <div class="project-team">
+                                        <div class="avatar-group">
+                                            <div class="avatar">TD</div>
+                                            <div class="avatar">KR</div>
+                                            <div class="avatar">+5</div>
+                                        </div>
+                                    </div>
+                                    <div class="project-deadline">
+                                        <span class="calendar-icon">📅</span>
+                                        <span>Mar 28, 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <span class="project-status badge-review">In Review</span>
+                                    <div class="project-actions">
+                                        <button class="icon-btn">⋮</button>
+                                    </div>
+                                </div>
+                                <h4 class="project-title">Orbit API Integration</h4>
+                                <p class="project-desc">Connecting satellite data systems with third-party cosmic services</p>
+                                <div class="project-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 90%;"></div>
+                                    </div>
+                                    <span class="progress-text">90% Complete</span>
+                                </div>
+                                <div class="project-meta">
+                                    <div class="project-team">
+                                        <div class="avatar-group">
+                                            <div class="avatar">AP</div>
+                                            <div class="avatar">SM</div>
+                                            <div class="avatar">+2</div>
+                                        </div>
+                                    </div>
+                                    <div class="project-deadline">
+                                        <span class="calendar-icon">📅</span>
+                                        <span>Feb 14, 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                
+                <div class="page-view" id="tasks-view" style="display: none;">
+                    <h2 class="page-title">Cosmic Tasks</h2>
+                    <p class="page-subtitle">Organize your mission objectives across the universe</p>
+                    
+                    <!-- Task Statistics -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-content">
+                                <h3>47</h3>
+                                <p>Total Tasks</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3>28</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🕒</div>
+                            <div class="stat-content">
+                                <h3>12</h3>
+                                <p>Due Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-content">
+                                <h3>7</h3>
+                                <p>Overdue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Controls -->
+                    <div class="task-controls">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="Search tasks..." class="search-input">
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>All Tasks</option>
+                                <option>To Do</option>
+                                <option>In Progress</option>
+                                <option>Completed</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Priorities</option>
+                                <option>High Priority</option>
+                                <option>Medium Priority</option>
+                                <option>Low Priority</option>
+                            </select>
+                            <button class="btn-primary">
+                                <span class="btn-icon">+</span> New Task
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Task List -->
+                    <div class="task-list-container">
+                        <div class="task-list-header">
+                            <h3>Your Tasks</h3>
+                            <div class="view-options">
+                                <button class="view-option active">List View</button>
+                                <button class="view-option">Board View</button>
+                            </div>
+                        </div>
+
+                        <div class="task-list">
+                            <!-- Task Item -->
+                            <div class="task-item priority-high">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task1">
+                                    <label for="task1"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h4 class="task-title">Finalize Q1 financial reports</h4>
+                                    <p class="task-desc">Prepare and review all financial documents for board meeting</p>
+                                    <div class="task-meta">
+                                        <span class="task-date">📅 Today, 3:00 PM</span>
+                                        <span class="task-project">🌌 Finance Department</span>
+                                    </div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="task-btn">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Task Item -->
+                            <div class="task-item priority-medium">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task2">
+                                    <label for="task2"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h4 class="task-title">Client presentation slides</h4>
+                                    <p class="task-desc">Create deck for upcoming client meeting on Thursday</p>
+                                    <div class="task-meta">
+                                        <span class="task-date">📅 Tomorrow, 11:00 AM</span>
+                                        <span class="task-project">🚀 Sales Project</span>
+                                    </div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="task-btn">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Task Item -->
+                            <div class="task-item priority-low">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task3" checked>
+                                    <label for="task3"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h4 class="task-title">Team lunch organization</h4>
+                                    <p class="task-desc">Coordinate Friday team lunch and dietary preferences</p>
+                                    <div class="task-meta">
+                                        <span class="task-date">✅ Completed</span>
+                                        <span class="task-project">🛰️ Team Activities</span>
+                                    </div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="task-btn">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Task Item -->
+                            <div class="task-item priority-high">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task4">
+                                    <label for="task4"></label>
+                                </div>
+                                <div class="task-content">
+                                    <h4 class="task-title">Server migration checklist</h4>
+                                    <p class="task-desc">Complete pre-migration checklist and backup verification</p>
+                                    <div class="task-meta">
+                                        <span class="task-date">📅 Apr 15, 9:00 AM</span>
+                                        <span class="task-project">🖥️ IT Infrastructure</span>
+                                    </div>
+                                </div>
+                                <div class="task-actions">
+                                    <button class="task-btn">⋮</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Completion Chart -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Task Completion Trends</h3>
+                            <div class="chart-actions">
+                                <button class="chart-action-btn">Week</button>
+                                <button class="chart-action-btn active">Month</button>
+                                <button class="chart-action-btn">Quarter</button>
+                            </div>
+                        </div>
+                        <div class="completion-chart">
+                            <div class="chart-bars">
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 65%;">
+                                        <span class="bar-value">65%</span>
+                                    </div>
+                                    <span class="bar-label">Mon</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 80%;">
+                                        <span class="bar-value">80%</span>
+                                    </div>
+                                    <span class="bar-label">Tue</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 45%;">
+                                        <span class="bar-value">45%</span>
+                                    </div>
+                                    <span class="bar-label">Wed</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 90%;">
+                                        <span class="bar-value">90%</span>
+                                    </div>
+                                    <span class="bar-label">Thu</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 75%;">
+                                        <span class="bar-value">75%</span>
+                                    </div>
+                                    <span class="bar-label">Fri</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 60%;">
+                                        <span class="bar-value">60%</span>
+                                    </div>
+                                    <span class="bar-label">Sat</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <div class="bar-fill" style="height: 30%;">
+                                        <span class="bar-value">30%</span>
+                                    </div>
+                                    <span class="bar-label">Sun</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-view" id="calendar-view" style="display: none;">
+                    <h2 class="page-title">Celestial Calendar</h2>
+                    <p class="page-subtitle">Navigate through time and space with your cosmic schedule</p>
+                    
+                    <!-- Calendar Controls -->
+                    <div class="calendar-controls">
+                        <div class="view-options">
+                            <button class="view-option active">Month</button>
+                            <button class="view-option">Week</button>
+                            <button class="view-option">Day</button>
+                        </div>
+                        <div class="month-navigation">
+                            <button class="nav-btn">←</button>
+                            <h3 class="current-month">April 2023</h3>
+                            <button class="nav-btn">→</button>
+                        </div>
+                        <button class="btn-primary">
+                            <span class="btn-icon">+</span> New Event
+                        </button>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <div class="day-header">Sun</div>
+                            <div class="day-header">Mon</div>
+                            <div class="day-header">Tue</div>
+                            <div class="day-header">Wed</div>
+                            <div class="day-header">Thu</div>
+                            <div class="day-header">Fri</div>
+                            <div class="day-header">Sat</div>
+                        </div>
+                        
+                        <div class="calendar-grid">
+                            <!-- Week 1 -->
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">26</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">27</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">28</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">29</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">30</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">31</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">1</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(99, 102, 241, 0.2); border-left: 3px solid #6366F1;">
+                                        <span class="event-time">10:00 AM</span>
+                                        <span class="event-title">Team Standup</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 2 -->
+                            <div class="calendar-day">
+                                <div class="day-number">2</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">3</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(16, 185, 129, 0.2); border-left: 3px solid #10B981;">
+                                        <span class="event-time">2:00 PM</span>
+                                        <span class="event-title">Client Meeting</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">4</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">5</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">6</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(245, 158, 11, 0.2); border-left: 3px solid #F59E0B;">
+                                        <span class="event-time">All Day</span>
+                                        <span class="event-title">Project Deadline</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">7</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">8</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(239, 68, 68, 0.2); border-left: 3px solid #EF4444;">
+                                        <span class="event-time">11:00 AM</span>
+                                        <span class="event-title">Lunch with Team</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 3 -->
+                            <div class="calendar-day">
+                                <div class="day-number">9</div>
+                            </div>
+                            <div class="calendar-day current-day">
+                                <div class="day-number">10</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(139, 92, 246, 0.2); border-left: 3px solid #8B5CF6;">
+                                        <span class="event-time">9:30 AM</span>
+                                        <span class="event-title">Product Demo</span>
+                                    </div>
+                                    <div class="calendar-event" style="background-color: rgba(99, 102, 241, 0.2); border-left: 3px solid #6366F1;">
+                                        <span class="event-time">3:00 PM</span>
+                                        <span class="event-title">Planning Session</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">11</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">12</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">13</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(16, 185, 129, 0.2); border-left: 3px solid #10B981;">
+                                        <span class="event-time">1:00 PM</span>
+                                        <span class="event-title">Conference Call</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">14</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">15</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(245, 158, 11, 0.2); border-left: 3px solid #F59E0B;">
+                                        <span class="event-time">All Day</span>
+                                        <span class="event-title">Company Workshop</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 4 -->
+                            <div class="calendar-day">
+                                <div class="day-number">16</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">17</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">18</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(99, 102, 241, 0.2); border-left: 3px solid #6366F1;">
+                                        <span class="event-time">10:00 AM</span>
+                                        <span class="event-title">Budget Review</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">19</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">20</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">21</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">22</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(239, 68, 68, 0.2); border-left: 3px solid #EF4444;">
+                                        <span class="event-time">7:00 PM</span>
+                                        <span class="event-title">Team Dinner</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 5 -->
+                            <div class="calendar-day">
+                                <div class="day-number">23</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">24</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">25</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(139, 92, 246, 0.2); border-left: 3px solid #8B5CF6;">
+                                        <span class="event-time">2:30 PM</span>
+                                        <span class="event-title">Client Presentation</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">26</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">27</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">28</div>
+                            </div>
+                            <div class="calendar-day">
+                                <div class="day-number">29</div>
+                                <div class="event-list">
+                                    <div class="calendar-event" style="background-color: rgba(16, 185, 129, 0.2); border-left: 3px solid #10B981;">
+                                        <span class="event-time">11:00 AM</span>
+                                        <span class="event-title">Project Kickoff</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Week 6 -->
+                            <div class="calendar-day">
+                                <div class="day-number">30</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">1</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">2</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">3</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">4</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">5</div>
+                            </div>
+                            <div class="calendar-day outside-month">
+                                <div class="day-number">6</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="upcoming-events">
+                        <h3>Upcoming Events</h3>
+                        <div class="events-list">
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="event-day">Today</span>
+                                    <span class="event-time">9:30 AM</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Product Demo</h4>
+                                    <p>Quarterly product showcase for stakeholders</p>
+                                </div>
+                                <div class="event-actions">
+                                    <button class="event-btn">⋮</button>
+                                </div>
+                            </div>
+                            
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="event-day">Tomorrow</span>
+                                    <span class="event-time">1:00 PM</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Conference Call</h4>
+                                    <p>International partners meeting</p>
+                                </div>
+                                <div class="event-actions">
+                                    <button class="event-btn">⋮</button>
+                                </div>
+                            </div>
+                            
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="event-day">Apr 15</span>
+                                    <span class="event-time">All Day</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Company Workshop</h4>
+                                    <p>Annual team building and strategy workshop</p>
+                                </div>
+                                <div class="event-actions">
+                                    <button class="event-btn">⋮</button>
+                                </div>
+                            </div>
+                            
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="event-day">Apr 18</span>
+                                    <span class="event-time">10:00 AM</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Budget Review</h4>
+                                    <p>Q2 budget planning with finance team</p>
+                                </div>
+                                <div class="event-actions">
+                                    <button class="event-btn">⋮</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-view" id="team-view" style="display: none;">
+                    <h2 class="page-title">Cosmic Crew</h2>
+                    <p class="page-subtitle">Your interstellar team of talented professionals</p>
+                    
+                    <!-- Team Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3>24</h3>
+                                <p>Team Members</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌍</div>
+                            <div class="stat-content">
+                                <h3>8</h3>
+                                <p>Countries</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🕒</div>
+                            <div class="stat-content">
+                                <h3>5</h3>
+                                <p>Time Zones</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-content">
+                                <h3>15</h3>
+                                <p>Projects Active</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Controls -->
+                    <div class="team-controls">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="Search team members..." class="search-input">
+                        </div>
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>All Departments</option>
+                                <option>Engineering</option>
+                                <option>Design</option>
+                                <option>Marketing</option>
+                                <option>Operations</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Locations</option>
+                                <option>North America</option>
+                                <option>Europe</option>
+                                <option>Asia</option>
+                                <option>Remote</option>
+                            </select>
+                            <button class="btn-primary">
+                                <span class="btn-icon">+</span> Add Member
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Team Members Grid -->
+                    <div class="team-grid-section">
+                        <div class="section-header">
+                            <h3>Team Members</h3>
+                            <div class="view-options">
+                                <button class="view-option active">Grid</button>
+                                <button class="view-option">List</button>
+                            </div>
+                        </div>
+                        
+                        <div class="team-grid">
+                            <!-- Team Member Card -->
+                            <div class="team-card">
+                                <div class="member-status online"></div>
+                                <div class="member-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Alex Johnson">
+                                </div>
+                                <div class="member-info">
+                                    <h4 class="member-name">Alex Johnson</h4>
+                                    <p class="member-role">Lead Space Engineer</p>
+                                    <div class="member-department">Engineering</div>
+                                </div>
+                                <div class="member-meta">
+                                    <div class="member-projects">
+                                        <span class="meta-icon">🚀</span>
+                                        <span>4 projects</span>
+                                    </div>
+                                    <div class="member-location">
+                                        <span class="meta-icon">🌎</span>
+                                        <span>San Francisco, USA</span>
+                                    </div>
+                                </div>
+                                <div class="member-skills">
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">React</span>
+                                    <span class="skill-tag">Node.js</span>
+                                </div>
+                                <div class="member-actions">
+                                    <button class="action-btn message">💬</button>
+                                    <button class="action-btn call">📞</button>
+                                    <button class="action-btn more">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Team Member Card -->
+                            <div class="team-card">
+                                <div class="member-status away"></div>
+                                <div class="member-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Maria Rodriguez">
+                                </div>
+                                <div class="member-info">
+                                    <h4 class="member-name">Maria Rodriguez</h4>
+                                    <p class="member-role">UX Designer</p>
+                                    <div class="member-department">Design</div>
+                                </div>
+                                <div class="member-meta">
+                                    <div class="member-projects">
+                                        <span class="meta-icon">🚀</span>
+                                        <span>3 projects</span>
+                                    </div>
+                                    <div class="member-location">
+                                        <span class="meta-icon">🌎</span>
+                                        <span>Madrid, Spain</span>
+                                    </div>
+                                </div>
+                                <div class="member-skills">
+                                    <span class="skill-tag">Figma</span>
+                                    <span class="skill-tag">UI/UX</span>
+                                    <span class="skill-tag">Prototyping</span>
+                                </div>
+                                <div class="member-actions">
+                                    <button class="action-btn message">💬</button>
+                                    <button class="action-btn call">📞</button>
+                                    <button class="action-btn more">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Team Member Card -->
+                            <div class="team-card">
+                                <div class="member-status offline"></div>
+                                <div class="member-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="David Kim">
+                                </div>
+                                <div class="member-info">
+                                    <h4 class="member-name">David Kim</h4>
+                                    <p class="member-role">Data Scientist</p>
+                                    <div class="member-department">Engineering</div>
+                                </div>
+                                <div class="member-meta">
+                                    <div class="member-projects">
+                                        <span class="meta-icon">🚀</span>
+                                        <span>2 projects</span>
+                                    </div>
+                                    <div class="member-location">
+                                        <span class="meta-icon">🌎</span>
+                                        <span>Seoul, South Korea</span>
+                                    </div>
+                                </div>
+                                <div class="member-skills">
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">ML</span>
+                                    <span class="skill-tag">TensorFlow</span>
+                                </div>
+                                <div class="member-actions">
+                                    <button class="action-btn message">💬</button>
+                                    <button class="action-btn call">📞</button>
+                                    <button class="action-btn more">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Team Member Card -->
+                            <div class="team-card">
+                                <div class="member-status online"></div>
+                                <div class="member-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Sarah Chen">
+                                </div>
+                                <div class="member-info">
+                                    <h4 class="member-name">Sarah Chen</h4>
+                                    <p class="member-role">Product Manager</p>
+                                    <div class="member-department">Product</div>
+                                </div>
+                                <div class="member-meta">
+                                    <div class="member-projects">
+                                        <span class="meta-icon">🚀</span>
+                                        <span>5 projects</span>
+                                    </div>
+                                    <div class="member-location">
+                                        <span class="meta-icon">🌎</span>
+                                        <span>Toronto, Canada</span>
+                                    </div>
+                                </div>
+                                <div class="member-skills">
+                                    <span class="skill-tag">Strategy</span>
+                                    <span class="skill-tag">Roadmapping</span>
+                                    <span class="skill-tag">Agile</span>
+                                </div>
+                                <div class="member-actions">
+                                    <button class="action-btn message">💬</button>
+                                    <button class="action-btn call">📞</button>
+                                    <button class="action-btn more">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Team Member Card -->
+                            <div class="team-card">
+                                <div class="member-status busy"></div>
+                                <div class="member-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="James Wilson">
+                                </div>
+                                <div class="member-info">
+                                    <h4 class="member-name">James Wilson</h4>
+                                    <p class="member-role">DevOps Engineer</p>
+                                    <div class="member-department">Engineering</div>
+                                </div>
+                                <div class="member-meta">
+                                    <div class="member-projects">
+                                        <span class="meta-icon">🚀</span>
+                                        <span>3 projects</span>
+                                    </div>
+                                    <div class="member-location">
+                                        <span class="meta-icon">🌎</span>
+                                        <span>London, UK</span>
+                                    </div>
+                                </div>
+                                <div class="member-skills">
+                                    <span class="skill-tag">AWS</span>
+                                    <span class="skill-tag">Docker</span>
+                                    <span class="skill-tag">Kubernetes</span>
+                                </div>
+                                <div class="member-actions">
+                                    <button class="action-btn message">💬</button>
+                                    <button class="action-btn call">📞</button>
+                                    <button class="action-btn more">⋮</button>
+                                </div>
+                            </div>
+
+                            <!-- Team Member Card -->
+                            <div class="team-card">
+                                <div class="member-status online"></div>
+                                <div class="member-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Lisa Abebe">
+                                </div>
+                                <div class="member-info">
+                                    <h4 class="member-name">Lisa Abebe</h4>
+                                    <p class="member-role">Marketing Lead</p>
+                                    <div class="member-department">Marketing</div>
+                                </div>
+                                <div class="member-meta">
+                                    <div class="member-projects">
+                                        <span class="meta-icon">🚀</span>
+                                        <span>2 projects</span>
+                                    </div>
+                                    <div class="member-location">
+                                        <span class="meta-icon">🌎</span>
+                                        <span>Nairobi, Kenya</span>
+                                    </div>
+                                </div>
+                                <div class="member-skills">
+                                    <span class="skill-tag">SEO</span>
+                                    <span class="skill-tag">Growth</span>
+                                    <span class="skill-tag">Analytics</span>
+                                </div>
+                                <div class="member-actions">
+                                    <button class="action-btn message">💬</button>
+                                    <button class="action-btn call">📞</button>
+                                    <button class="action-btn more">⋮</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Activity -->
+                    <div class="team-activity">
+                        <div class="section-header">
+                            <h3>Recent Activity</h3>
+                            <a href="#" class="view-all-link">View All →</a>
+                        </div>
+                        
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Alex Johnson">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Alex Johnson</strong> completed the <strong>Orbit API integration</strong></p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGineaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Maria Rodriguez">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Maria Rodriguez</strong> shared new designs for <strong>Galactic Mobile App</strong></p>
+                                    <span class="activity-time">5 hours ago</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="David Kim">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>David Kim</strong> added new data models to <strong>Nebula Analytics</strong></p>
+                                    <span class="activity-time">Yesterday</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-avatar">
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Sarah Chen">
+                                </div>
+                                <div class="activity-content">
+                                    <p><strong>Sarah Chen</strong> updated the Q2 roadmap with new milestones</p>
+                                    <span class="activity-time">2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-view" id="time-tracking-view" style="display: none;">
+                    <h2 class="page-title">Time Tracker</h2>
+                    <p class="page-subtitle">Monitor and manage your team's productivity across the cosmos</p>
+                    
+                    <!-- Time Tracking Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <h3>128</h3>
+                                <p>Hours Logged Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3>42</h3>
+                                <p>Tasks Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <h3>78%</h3>
+                                <p>Productivity Rate</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-content">
+                                <h3>92%</h3>
+                                <p>Goal Achievement</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time Tracking Controls -->
+                    <div class="time-controls">
+                        <div class="timer-section">
+                            <div class="active-timer">
+                                <div class="timer-display">
+                                    <span class="timer-hours">04</span>:<span class="timer-minutes">32</span>:<span class="timer-seconds">18</span>
+                                </div>
+                                <div class="timer-task">Working on: Galactic Mobile App UI</div>
+                                <div class="timer-actions">
+                                    <button class="btn-secondary timer-btn">⏸️ Pause</button>
+                                    <button class="btn-danger timer-btn">⏹️ Stop</button>
+                                </div>
+                            </div>
+                            
+                            <div class="timer-setup">
+                                <select class="filter-select">
+                                    <option>Select Project</option>
+                                    <option>Galactic Mobile App</option>
+                                    <option>Nebula Analytics</option>
+                                    <option>Orbit API</option>
+                                    <option>Cosmic Dashboard</option>
+                                </select>
+                                <select class="filter-select">
+                                    <option>Select Task</option>
+                                    <option>UI Design</option>
+                                    <option>Development</option>
+                                    <option>Testing</option>
+                                    <option>Documentation</option>
+                                </select>
+                                <button class="btn-primary">
+                                    <span class="btn-icon">▶️</span> Start Timer
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>Today</option>
+                                <option>This Week</option>
+                                <option>This Month</option>
+                                <option>Custom Range</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Projects</option>
+                                <option>Galactic Mobile App</option>
+                                <option>Nebula Analytics</option>
+                                <option>Orbit API</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Team Members</option>
+                                <option>Alex Johnson</option>
+                                <option>Maria Rodriguez</option>
+                                <option>David Kim</option>
+                                <option>Sarah Chen</option>
+                            </select>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">📥</span> Export Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Time Entries Table -->
+                    <div class="time-entries-section">
+                        <div class="section-header">
+                            <h3>Time Entries</h3>
+                            <div class="view-options">
+                                <button class="view-option active">Detailed</button>
+                                <button class="view-option">Summary</button>
+                            </div>
+                        </div>
+                        
+                        <div class="time-table-container">
+                            <table class="time-table">
+                                <thead>
+                                    <tr>
+                                        <th>Team Member</th>
+                                        <th>Project</th>
+                                        <th>Task</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Duration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="table-member">
+                                                <div class="member-avatar small">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjAgMjF2LTJhNCA0IDAgMCAwLTQtNEg4YTQgNCAwIDAgMC00IDR2MiIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNyIgcj0iNCIvPjwvc3ZnPg==" alt="Alex Johnson">
+                                                </div>
+                                                Alex Johnson
+                                            </div>
+                                        </td>
+                                        <td>Orbit API</td>
+                                        <td>Integration Development</td>
+                                        <td>Today</td>
+                                        <td>09:15 - 11:30</td>
+                                        <td>2h 15m</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="action-btn edit">✏️</button>
+                                                <button class="action-btn delete">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="table-member">
+                                                <div class="member-avatar small">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA=" alt="Maria Rodriguez">
+                                                </div>
+                                                Maria Rodriguez
+                                            </div>
+                                        </td>
+                                        <td>Galactic Mobile App</td>
+                                        <td>UI Design</td>
+                                        <td>Today</td>
+                                        <td>10:00 - 12:45</td>
+                                        <td>2h 45m</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="action-btn edit">✏️</button>
+                                                <button class="action-btn delete">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="table-member">
+                                                <div class="member-avatar small">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA=" alt="David Kim">
+                                                </div>
+                                                David Kim
+                                            </div>
+                                        </td>
+                                        <td>Nebula Analytics</td>
+                                        <td>Data Modeling</td>
+                                        <td>Today</td>
+                                        <td>08:30 - 10:15</td>
+                                        <td>1h 45m</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="action-btn edit">✏️</button>
+                                                <button class="action-btn delete">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="table-member">
+                                                <div class="member-avatar small">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4QTVDRkYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA=" alt="Sarah Chen">
+                                                </div>
+                                                Sarah Chen
+                                            </div>
+                                        </td>
+                                        <td>Product Planning</td>
+                                        <td>Roadmap Review</td>
+                                        <td>Today</td>
+                                        <td>11:00 - 12:30</td>
+                                        <td>1h 30m</td>
+                                        <td>
+                                            <div class="table-actions">
+                                                <button class="action-btn edit">✏️</button>
+                                                <button class="action-btn delete">🗑️</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Time Reports -->
+                    <div class="time-reports">
+                        <div class="section-header">
+                            <h3>Weekly Report</h3>
+                            <a href="#" class="view-all-link">Generate Full Report →</a>
+                        </div>
+                        
+                        <div class="report-charts">
+                            <div class="chart-container">
+                                <h4>Hours by Project</h4>
+                                <div class="chart-bar">
+                                    <div class="chart-bar-item">
+                                        <div class="chart-label">Galactic Mobile App</div>
+                                        <div class="chart-track">
+                                            <div class="chart-progress" style="width: 65%; background-color: #8B5CF6;"></div>
+                                        </div>
+                                        <div class="chart-value">32.5h</div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-label">Nebula Analytics</div>
+                                        <div class="chart-track">
+                                            <div class="chart-progress" style="width: 45%; background-color: #48BB78;"></div>
+                                        </div>
+                                        <div class="chart-value">22.5h</div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-label">Orbit API</div>
+                                        <div class="chart-track">
+                                            <div class="chart-progress" style="width: 30%; background-color: #ED8936;"></div>
+                                        </div>
+                                        <div class="chart-value">15h</div>
+                                    </div>
+                                    <div class="chart-bar-item">
+                                        <div class="chart-label">Cosmic Dashboard</div>
+                                        <div class="chart-track">
+                                            <div class="chart-progress" style="width: 20%; background-color: #F56565;"></div>
+                                        </div>
+                                        <div class="chart-value">10h</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-container">
+                                <h4>Hours by Team Member</h4>
+                                <div class="chart-donut">
+                                    <div class="donut-chart">
+                                        <div class="donut-segment" style="--offset: 0; --value: 30; --color: #8B5CF6;"></div>
+                                        <div class="donut-segment" style="--offset: 30; --value: 25; --color: #48BB78;"></div>
+                                        <div class="donut-segment" style="--offset: 55; --value: 20; --color: #ED8936;"></div>
+                                        <div class="donut-segment" style="--offset: 75; --value: 15; --color: #F56565;"></div>
+                                        <div class="donut-segment" style="--offset: 90; --value: 10; --color: #4299E1;"></div>
+                                        <div class="donut-center">
+                                            <span>80h</span>
+                                            <small>Total</small>
+                                        </div>
+                                    </div>
+                                    <div class="chart-legend">
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background-color: #8B5CF6;"></div>
+                                            <span>Alex Johnson</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background-color: #48BB78;"></div>
+                                            <span>Maria Rodriguez</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background-color: #ED8936;"></div>
+                                            <span>David Kim</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background-color: #F56565;"></div>
+                                            <span>Sarah Chen</span>
+                                        </div>
+                                        <div class="legend-item">
+                                            <div class="legend-color" style="background-color: #4299E1;"></div>
+                                            <span>Others</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-view" id="reports-view" style="display: none;">
+                    <h2 class="page-title">Mission Analytics</h2>
+                    <p class="page-subtitle">Deep insights into your team's performance across the cosmos</p>
+                    
+                    <!-- Report Controls -->
+                    <div class="report-controls">
+                        <div class="time-range-selector">
+                            <button class="time-range-btn active">Today</button>
+                            <button class="time-range-btn">This Week</button>
+                            <button class="time-range-btn">This Month</button>
+                            <button class="time-range-btn">This Quarter</button>
+                            <button class="time-range-btn">Custom Range</button>
+                        </div>
+                        
+                        <div class="report-actions">
+                            <select class="filter-select">
+                                <option>All Projects</option>
+                                <option>Galactic Mobile App</option>
+                                <option>Nebula Analytics</option>
+                                <option>Orbit API</option>
+                                <option>Cosmic Dashboard</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Teams</option>
+                                <option>Engineering</option>
+                                <option>Design</option>
+                                <option>Marketing</option>
+                                <option>Operations</option>
+                            </select>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">📊</span> Generate Report
+                            </button>
+                            <button class="btn-primary">
+                                <span class="btn-icon">📥</span> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Summary -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <h3>1,248</h3>
+                                <p>Total Hours</p>
+                                <div class="stat-trend positive">+12%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3>84%</h3>
+                                <p>Task Completion</p>
+                                <div class="stat-trend positive">+5%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-content">
+                                <h3>42</h3>
+                                <p>Active Projects</p>
+                                <div class="stat-trend neutral">±0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌍</div>
+                            <div class="stat-content">
+                                <h3>92%</h3>
+                                <p>Team Availability</p>
+                                <div class="stat-trend negative">-3%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <!-- Hours by Project Chart -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Hours by Project</h3>
+                                <select class="chart-filter">
+                                    <option>Last 7 Days</option>
+                                    <option>Last 30 Days</option>
+                                    <option>This Quarter</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="projectHoursChart" width="400" height="250"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Workload Distribution -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Workload Distribution</h3>
+                                <select class="chart-filter">
+                                    <option>By Department</option>
+                                    <option>By Location</option>
+                                    <option>By Seniority</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="workloadChart" width="400" height="250"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Productivity Trend -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Productivity Trend</h3>
+                                <select class="chart-filter">
+                                    <option>Weekly</option>
+                                    <option>Monthly</option>
+                                    <option>Quarterly</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="productivityChart" width="400" height="250"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Team Performance -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Team Performance</h3>
+                                <select class="chart-filter">
+                                    <option>Completion Rate</option>
+                                    <option>Hours Logged</option>
+                                    <option>Efficiency</option>
+                                </select>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="performanceChart" width="400" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Reports Table -->
+                    <div class="reports-table-section">
+                        <div class="section-header">
+                            <h3>Project Performance Details</h3>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">🔍</span> Filter Results
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Project Name</th>
+                                        <th>Team</th>
+                                        <th>Planned Hours</th>
+                                        <th>Actual Hours</th>
+                                        <th>Variance</th>
+                                        <th>Completion</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Galactic Mobile App</td>
+                                        <td>Engineering</td>
+                                        <td>320</td>
+                                        <td>285</td>
+                                        <td class="positive">-35</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 78%"></div>
+                                                <span>78%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="status-badge on-track">On Track</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nebula Analytics</td>
+                                        <td>Data Science</td>
+                                        <td>240</td>
+                                        <td>310</td>
+                                        <td class="negative">+70</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 65%"></div>
+                                                <span>65%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="status-badge at-risk">At Risk</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Orbit API</td>
+                                        <td>Backend</td>
+                                        <td>180</td>
+                                        <td>170</td>
+                                        <td class="positive">-10</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 92%"></div>
+                                                <span>92%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cosmic Dashboard</td>
+                                        <td>Frontend</td>
+                                        <td>200</td>
+                                        <td>220</td>
+                                        <td class="negative">+20</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 85%"></div>
+                                                <span>85%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="status-badge on-track">On Track</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Stellar Design System</td>
+                                        <td>Design</td>
+                                        <td>150</td>
+                                        <td>190</td>
+                                        <td class="negative">+40</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 70%"></div>
+                                                <span>70%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="status-badge at-risk">At Risk</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Insight Cards -->
+                    <div class="insights-section">
+                        <div class="section-header">
+                            <h3>Key Insights</h3>
+                        </div>
+                        
+                        <div class="insights-grid">
+                            <div class="insight-card">
+                                <div class="insight-icon">💡</div>
+                                <h4>Engineering Efficiency Up</h4>
+                                <p>The engineering team has improved efficiency by 15% this quarter through better tooling and processes.</p>
+                            </div>
+                            
+                            <div class="insight-card">
+                                <div class="insight-icon">⚠️</div>
+                                <h4>Design Resources Strained</h4>
+                                <p>The design team is at 95% capacity. Consider redistributing workload or adding resources.</p>
+                            </div>
+                            
+                            <div class="insight-card">
+                                <div class="insight-icon">🎯</div>
+                                <h4>Q3 Goals on Track</h4>
+                                <p>Overall, the team is 82% towards achieving Q3 goals with 4 weeks remaining in the quarter.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-view" id="accessibility-view" style="display: none;">
+                    <h2 class="page-title">Accessibility Center</h2>
+                    <p class="page-subtitle">Tools and settings to make your experience more inclusive and accessible</p>
+                    
+                    <!-- Accessibility Controls -->
+                    <div class="report-controls">
+                        <div class="time-range-selector">
+                            <button class="time-range-btn active">Visual</button>
+                            <button class="time-range-btn">Navigation</button>
+                            <button class="time-range-btn">Content</button>
+                            <button class="time-range-btn">Audio</button>
+                        </div>
+                        
+                        <div class="report-actions">
+                            <select class="filter-select">
+                                <option>All Settings</option>
+                                <option>Text Size</option>
+                                <option>Color Contrast</option>
+                                <option>Keyboard Navigation</option>
+                                <option>Screen Reader</option>
+                            </select>
+                            <button class="btn-primary">
+                                <span class="btn-icon">⚡</span> Apply Settings
+                            </button>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">↺</span> Reset to Defaults
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accessibility Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👁️</div>
+                            <div class="stat-content">
+                                <h3>92%</h3>
+                                <p>Visual Accessibility</p>
+                                <div class="stat-trend positive">+8%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⌨️</div>
+                            <div class="stat-content">
+                                <h3>87%</h3>
+                                <p>Keyboard Navigation</p>
+                                <div class="stat-trend positive">+12%</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📱</div>
+                            <div class="stat-content">
+                                <h3>95%</h3>
+                                <p>Screen Reader Compatible</p>
+                                <div class="stat-trend neutral">±0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌐</div>
+                            <div class="stat-content">
+                                <h3>89%</h3>
+                                <p>Overall Accessibility Score</p>
+                                <div class="stat-trend positive">+5%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accessibility Features Grid -->
+                    <div class="charts-grid">
+                        <!-- Text Options -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Text Accessibility</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="accessibility-option">
+                                    <label for="font-size">Font Size</label>
+                                    <input type="range" id="font-size" min="12" max="24" value="16" class="slider">
+                                    <span class="slider-value">16px</span>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label for="font-family">Font Family</label>
+                                    <select id="font-family" class="filter-select">
+                                        <option>Default Font</option>
+                                        <option>OpenDyslexic</option>
+                                        <option>High Contrast</option>
+                                        <option>Simple Sans</option>
+                                    </select>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Text-to-Speech</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Options -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Visual Adjustments</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="accessibility-option">
+                                    <label for="contrast">Contrast Level</label>
+                                    <input type="range" id="contrast" min="1" max="5" value="3" class="slider">
+                                    <span class="slider-value">Medium</span>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Dark Mode</span>
+                                    </label>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Reduce Animations</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Options -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Navigation Assistance</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Keyboard Navigation</span>
+                                    </label>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Voice Commands</span>
+                                    </label>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Focus Indicators</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content Options -->
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Content Preferences</h3>
+                            </div>
+                            <div class="chart-container">
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Simplified Layout</span>
+                                    </label>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Alt Text for Images</span>
+                                    </label>
+                                </div>
+                                <div class="accessibility-option">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                        <span class="toggle-label">Text-only Mode</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accessibility Guidelines Table -->
+                    <div class="reports-table-section">
+                        <div class="section-header">
+                            <h3>WCAG 2.1 Compliance Status</h3>
+                            <button class="btn-secondary">
+                                <span class="btn-icon">📋</span> Generate Report
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Guideline</th>
+                                        <th>Category</th>
+                                        <th>Status</th>
+                                        <th>Last Checked</th>
+                                        <th>Compliance</th>
+                                        <th>Issues</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1.1 Text Alternatives</td>
+                                        <td>Perceivable</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>Aug 15, 2023</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 98%"></div>
+                                                <span>98%</span>
+                                            </div>
+                                        </td>
+                                        <td class="positive">2 minor</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1.3 Adaptable Content</td>
+                                        <td>Perceivable</td>
+                                        <td><span class="status-badge on-track">In Progress</span></td>
+                                        <td>Aug 18, 2023</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 85%"></div>
+                                                <span>85%</span>
+                                            </div>
+                                        </td>
+                                        <td class="negative">5 issues</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1.4 Distinguishable</td>
+                                        <td>Perceivable</td>
+                                        <td><span class="status-badge on-track">In Progress</span></td>
+                                        <td>Aug 20, 2023</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 92%"></div>
+                                                <span>92%</span>
+                                            </div>
+                                        </td>
+                                        <td class="positive">3 minor</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2.1 Keyboard Accessible</td>
+                                        <td>Operable</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>Aug 22, 2023</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 100%"></div>
+                                                <span>100%</span>
+                                            </div>
+                                        </td>
+                                        <td class="positive">0 issues</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2.4 Navigable</td>
+                                        <td>Operable</td>
+                                        <td><span class="status-badge at-risk">Needs Work</span></td>
+                                        <td>Aug 25, 2023</td>
+                                        <td>
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width: 70%"></div>
+                                                <span>70%</span>
+                                            </div>
+                                        </td>
+                                        <td class="negative">8 issues</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Accessibility Tips -->
+                    <div class="insights-section">
+                        <div class="section-header">
+                            <h3>Accessibility Tips</h3>
+                        </div>
+                        
+                        <div class="insights-grid">
+                            <div class="insight-card">
+                                <div class="insight-icon">🎯</div>
+                                <h4>Keyboard Navigation</h4>
+                                <p>Use Tab to navigate through interactive elements. Press Enter to activate buttons and links.</p>
+                            </div>
+                            
+                            <div class="insight-card">
+                                <div class="insight-icon">🌈</div>
+                                <h4>Color Contrast</h4>
+                                <p>High contrast mode helps users with visual impairments distinguish elements more easily.</p>
+                            </div>
+                            
+                            <div class="insight-card">
+                                <div class="insight-icon">🔊</div>
+                                <h4>Screen Reader Ready</h4>
+                                <p>Our content is structured to work well with screen readers like JAWS, NVDA, and VoiceOver.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-view" id="analytics-view" style="display: none;">
+                    <h2 class="page-title">Cosmic Analytics</h2>
+                    <p class="page-subtitle">Deep insights into your productivity universe</p>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="metric-value">95%</div>
+                            <div class="metric-label">Task Completion</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                +8% improvement
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-battery-three-quarters"></i>
+                            </div>
+                            <div class="metric-value">23%</div>
+                            <div class="metric-label">Energy Efficiency</div>
+                            <div class="metric-change positive">
+                                <i class="fas fa-leaf"></i>
+                                Eco optimized
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="page-view" id="settings-view" style="display: none;">
+                    <h2 class="page-title">System Configuration</h2>
+                    <p class="page-subtitle">Customize your cosmic workspace</p>
+                    
+                    <div class="task-section">
+                        <div class="section-header">
+                            <h3 class="section-title">Accessibility Settings</h3>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-content">
+                                <div class="task-title">Text Size: Large</div>
+                                <div class="task-meta">
+                                    <span>Increases readability for better accessibility</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="task-item">
+                            <div class="task-content">
+                                <div class="task-title">Reduced Motion: Auto</div>
+                                <div class="task-meta">
+                                    <span>Respects system preference for motion sensitivity</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Resource Monitor -->
+    <div class="resource-monitor" id="resource-monitor-panel">
+        <h4 style="margin-bottom: 12px; font-size: 14px; color: var(--cosmic-cyan);">System Resources</h4>
+        
+        <div class="resource-item">
+            <span>CPU</span>
+            <div class="resource-bar">
+                <div class="resource-fill" id="cpu-usage" style="width: 45%;"></div>
+            </div>
+            <span>45%</span>
+        </div>
+        
+        <div class="resource-item">
+            <span>Memory</span>
+            <div class="resource-bar">
+                <div class="resource-fill" id="memory-usage" style="width: 62%;"></div>
+            </div>
+            <span>62%</span>
+        </div>
+        
+        <div class="resource-item">
+            <span>Storage</span>
+            <div class="resource-bar">
+                <div class="resource-fill" id="storage-usage" style="width: 28%;"></div>
+            </div>
+            <span>28%</span>
+        </div>
+        
+        <div class="resource-item">
+            <span>Network</span>
+            <div class="resource-bar">
+                <div class="resource-fill" id="network-usage" style="width: 15%;"></div>
+            </div>
+            <span>15%</span>
+        </div>
+    </div>
+    
+    <!-- Keyboard Shortcuts Help -->
+    <div class="shortcuts-help" id="shortcuts-help">
+        <h3 style="margin-bottom: 16px; color: var(--cosmic-cyan);">Keyboard Shortcuts</h3>
+        
+        <div class="shortcut-item">
+            <span>Toggle Sidebar</span>
+            <span class="shortcut-key">Ctrl + B</span>
+        </div>
+        
+        <div class="shortcut-item">
+            <span>Search</span>
+            <span class="shortcut-key">Ctrl + K</span>
+        </div>
+        
+        <div class="shortcut-item">
+            <span>Add Task</span>
+            <span class="shortcut-key">Ctrl + N</span>
+        </div>
+        
+        <div class="shortcut-item">
+            <span>Focus Mode</span>
+            <span class="shortcut-key">Ctrl + F</span>
+        </div>
+        
+        <div class="shortcut-item">
+            <span>Energy Mode</span>
+            <span class="shortcut-key">Ctrl + E</span>
+        </div>
+        
+        <div class="shortcut-item">
+            <span>Help</span>
+            <span class="shortcut-key">?</span>
+        </div>
+        
+        <button onclick="toggleShortcutsHelp()" style="margin-top: 16px; padding: 8px 16px; background: var(--cosmic-cyan); color: var(--cosmic-black); border: none; border-radius: 6px; cursor: pointer;">Close</button>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
